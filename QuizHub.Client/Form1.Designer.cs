@@ -28,12 +28,142 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            label1 = new Label();
+            lblQuestion = new Label();
+            lblScore = new Label();
+            btnA = new Button();
+            btnC = new Button();
+            btnD = new Button();
+            btnB = new Button();
+            lblFeedback = new Label();
+            btnNext = new Button();
+            SuspendLayout();
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = Color.WhiteSmoke;
+            label1.BorderStyle = BorderStyle.Fixed3D;
+            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            label1.ForeColor = SystemColors.ActiveCaptionText;
+            label1.Location = new Point(12, 12);
+            label1.Name = "label1";
+            label1.Size = new Size(91, 27);
+            label1.TabIndex = 0;
+            label1.Text = "QuizHub";
+            // 
+            // lblQuestion
+            // 
+            lblQuestion.BackColor = Color.White;
+            lblQuestion.BorderStyle = BorderStyle.Fixed3D;
+            lblQuestion.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            lblQuestion.Location = new Point(12, 56);
+            lblQuestion.Name = "lblQuestion";
+            lblQuestion.Size = new Size(1074, 109);
+            lblQuestion.TabIndex = 1;
+            lblQuestion.Text = "Nội dung câu hỏi ";
+            lblQuestion.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblScore
+            // 
+            lblScore.AutoSize = true;
+            lblScore.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            lblScore.Location = new Point(959, 12);
+            lblScore.Name = "lblScore";
+            lblScore.Size = new Size(79, 25);
+            lblScore.TabIndex = 2;
+            lblScore.Text = "Điểm: 0";
+            // 
+            // btnA
+            // 
+            btnA.Location = new Point(29, 192);
+            btnA.Name = "btnA";
+            btnA.Size = new Size(393, 104);
+            btnA.TabIndex = 3;
+            btnA.Text = "A";
+            btnA.UseVisualStyleBackColor = true;
+            // 
+            // btnC
+            // 
+            btnC.Location = new Point(666, 192);
+            btnC.Name = "btnC";
+            btnC.Size = new Size(393, 104);
+            btnC.TabIndex = 4;
+            btnC.Text = "C";
+            btnC.UseVisualStyleBackColor = true;
+            // 
+            // btnD
+            // 
+            btnD.Location = new Point(666, 309);
+            btnD.Name = "btnD";
+            btnD.Size = new Size(393, 104);
+            btnD.TabIndex = 6;
+            btnD.Text = "D";
+            btnD.UseVisualStyleBackColor = true;
+            // 
+            // btnB
+            // 
+            btnB.Location = new Point(29, 317);
+            btnB.Name = "btnB";
+            btnB.Size = new Size(393, 104);
+            btnB.TabIndex = 5;
+            btnB.Text = "B";
+            btnB.UseVisualStyleBackColor = true;
+            // 
+            // lblFeedback
+            // 
+            lblFeedback.AutoSize = true;
+            lblFeedback.BackColor = Color.White;
+            lblFeedback.Location = new Point(462, 418);
+            lblFeedback.Name = "lblFeedback";
+            lblFeedback.Size = new Size(159, 28);
+            lblFeedback.TabIndex = 7;
+            lblFeedback.Text = "Hãy chọn đáp án";
+            // 
+            // btnNext
+            // 
+            btnNext.Location = new Point(29, 474);
+            btnNext.Name = "btnNext";
+            btnNext.Size = new Size(1020, 45);
+            btnNext.TabIndex = 8;
+            btnNext.Text = "Câu tiếp theo";
+            btnNext.UseVisualStyleBackColor = true;
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Text = "Form1";
+            BackColor = SystemColors.ButtonHighlight;
+            BackgroundImage = Properties.Resources.Screenshot_2025_11_06_182339;
+            ClientSize = new Size(1098, 550);
+            Controls.Add(btnNext);
+            Controls.Add(lblFeedback);
+            Controls.Add(btnD);
+            Controls.Add(btnB);
+            Controls.Add(btnC);
+            Controls.Add(btnA);
+            Controls.Add(lblScore);
+            Controls.Add(lblQuestion);
+            Controls.Add(label1);
+            Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            Margin = new Padding(4);
+            Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "QuizHub-Offline Quiz ";
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private Label label1;
+        private Label lblQuestion;
+        private Label lblScore;
+        private Button btnA;
+        private Button btnC;
+        private Button btnD;
+        private Button btnB;
+        private Label lblFeedback;
+        private Button btnNext;
     }
 }
