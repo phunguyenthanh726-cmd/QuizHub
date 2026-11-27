@@ -37,6 +37,7 @@
             btnB = new Button();
             lblFeedback = new Label();
             btnNext = new Button();
+            btnRestart = new Button();
             SuspendLayout();
             // 
             // label1
@@ -129,6 +130,15 @@
             btnNext.Text = "Câu tiếp theo";
             btnNext.UseVisualStyleBackColor = true;
             // 
+            // btnRestart
+            // 
+            btnRestart.Location = new Point(462, 317);
+            btnRestart.Name = "btnRestart";
+            btnRestart.Size = new Size(159, 75);
+            btnRestart.TabIndex = 9;
+            btnRestart.Text = "Làm lại ";
+            btnRestart.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(11F, 28F);
@@ -136,6 +146,7 @@
             BackColor = SystemColors.ButtonHighlight;
             BackgroundImage = Properties.Resources.Screenshot_2025_11_06_182339;
             ClientSize = new Size(1098, 550);
+            Controls.Add(btnRestart);
             Controls.Add(btnNext);
             Controls.Add(lblFeedback);
             Controls.Add(btnD);
@@ -165,5 +176,6 @@
         private Button btnB;
         private Label lblFeedback;
         private Button btnNext;
+        private Button btnRestart;
     }
 }

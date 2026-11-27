@@ -7,27 +7,28 @@ namespace QuizHub.Client
         {
             InitializeComponent();
 
-            questions=CreateSampleQuestion();
+            questions = CreateSampleQuestion();
 
             answerButtons = new[]
             {
                 btnA, btnB, btnC, btnD
             };
-            
-            for(int i=0;i<answerButtons.Length; i++)
+
+            for (int i = 0; i < answerButtons.Length; i++)
             {
                 answerButtons[i].Tag = i;
                 answerButtons[i].Click += AnswerButton_Click;
             }
 
             btnNext.Click += BtnNext_Click;
+            btnRestart.Click += BtnRestart_Click;
             ShowQuestion();
         }
 
         private List<Question> questions;
-        private int currentIndex=0;
-        private int score=0;
-        private bool answered=false;
+        private int currentIndex = 0;
+        private int score = 0;
+        private bool answered = false;
         private Button[] answerButtons;
 
         private List<Question> CreateSampleQuestion()
@@ -63,13 +64,14 @@ namespace QuizHub.Client
 
             btnNext.Enabled = false;
 
-            for(int i = 0; i < answerButtons.Length; i++)
+            for (int i = 0; i < answerButtons.Length; i++)
             {
                 answerButtons[i].Text = question.Options[i];
                 answerButtons[i].Enabled = true;
             }
+            btnRestart.Enabled = false;
         }
-        private void AnswerButton_Click(object? sender , EventArgs e)
+        private void AnswerButton_Click(object? sender, EventArgs e)
         {
             if (answered)
                 return;
@@ -92,13 +94,13 @@ namespace QuizHub.Client
 
             lblScore.Text = $"Điểm: {score}";
 
-            foreach(Button item in answerButtons)
+            foreach (Button item in answerButtons)
             {
                 item.Enabled = false;
             }
             btnNext.Enabled = true;
         }
-        private void BtnNext_Click(object? sender , EventArgs e)
+        private void BtnNext_Click(object? sender, EventArgs e)
         {
             currentIndex++;
             if (currentIndex >= questions.Count)
@@ -106,8 +108,15 @@ namespace QuizHub.Client
                 lblQuestion.Text = "Hoàn thành!";
                 lblFeedback.Text = $"Tổng điểm: {score}";
                 btnNext.Enabled = false;
+                btnRestart.Enabled = true;
                 return;
             }
+            ShowQuestion();
+        }
+        private void BtnRestart_Click(object? sender, EventArgs e)
+        {
+            currentIndex = 0;
+            score = 0;
             ShowQuestion();
         }
     }
