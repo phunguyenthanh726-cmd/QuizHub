@@ -1,1 +1,4 @@
-<Solution />
+<Solution>
+  <Project Path="QuizHub.Client/QuizHub.Client.csproj" />
+  <Project Path="QuizHub.Shared/QuizHub.Shared.csproj" />
+</Solution>
