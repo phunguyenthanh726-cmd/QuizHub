@@ -1,6 +1,6 @@
 ﻿namespace QuizHub.Client
 {
-    partial class Form1
+    partial class QuizForm
     {
         /// <summary>
         ///  Required designer variable.
@@ -113,13 +113,13 @@
             // 
             // lblFeedback
             // 
-            lblFeedback.AutoSize = true;
             lblFeedback.BackColor = Color.White;
-            lblFeedback.Location = new Point(462, 418);
+            lblFeedback.Location = new Point(29, 433);
             lblFeedback.Name = "lblFeedback";
-            lblFeedback.Size = new Size(159, 28);
+            lblFeedback.Size = new Size(1030, 28);
             lblFeedback.TabIndex = 7;
             lblFeedback.Text = "Hãy chọn đáp án";
+            lblFeedback.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // btnNext
             // 
@@ -139,7 +139,7 @@
             btnRestart.Text = "Làm lại ";
             btnRestart.UseVisualStyleBackColor = true;
             // 
-            // Form1
+            // QuizForm
             // 
             AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -158,7 +158,7 @@
             Controls.Add(label1);
             Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
             Margin = new Padding(4);
-            Name = "Form1";
+            Name = "QuizForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "QuizHub-Offline Quiz ";
             ResumeLayout(false);

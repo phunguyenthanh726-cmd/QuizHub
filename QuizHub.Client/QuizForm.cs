@@ -1,14 +1,57 @@
 using QuizHub.Shared;
+using System.Text.Json;
 namespace QuizHub.Client
 {
-    public partial class Form1 : Form
+    public partial class QuizForm : Form
     {
-        public Form1()
+        public QuizForm()
         {
             InitializeComponent();
 
-            questions = CreateSampleQuestion();
+            try
+            {
+            QuestionStore.Initialize(questionFilePath, CreateSampleQuestion());
+            questions = QuestionStore.Load(questionFilePath);
 
+            }
+            catch(JsonException ex)
+            {
+                MessageBox.Show("Lỗi định dạng" + ex.Message);
+                questions=CreateSampleQuestion();
+            }
+            catch(IOException ex)
+            {
+                MessageBox.Show("Lỗi nhập xuất " + ex.Message);
+                questions = CreateSampleQuestion();
+            }
+            catch(UnauthorizedAccessException ex)
+            {
+                MessageBox.Show("Lỗi quyền truy cập " + ex.Message);
+                questions=CreateSampleQuestion();
+            }
+
+            List<Question> validQuestion = new List<Question>();
+            var num_validQuestion = 0;
+            foreach (var question in questions)
+            {
+                if (QuestionStore.IsValidQuestion(question))
+                {
+                    validQuestion.Add(question);
+                }
+                else
+                {
+                    num_validQuestion++;
+                }
+            }
+            if(num_validQuestion>0)
+                MessageBox.Show($"Đã bỏ qua {num_validQuestion} câu hỏi không hợp lệ!");
+            questions=validQuestion;
+            if (questions.Count==0 )
+            {
+                MessageBox.Show("Ngân hàng câu hỏi đang trống!");
+                questions = CreateSampleQuestion();
+            }
+ 
             answerButtons = new[]
             {
                 btnA, btnB, btnC, btnD
@@ -30,6 +73,8 @@ namespace QuizHub.Client
         private int score = 0;
         private bool answered = false;
         private Button[] answerButtons;
+        private readonly string questionFilePath =
+            Path.Combine(AppContext.BaseDirectory, "questions.json");
 
         private List<Question> CreateSampleQuestion()
         {
